@@ -1,0 +1,65 @@
+======================================================================
+  PROXMOX -> HPE VME MIGRATION TOOLKIT
+  VM Discovery Report
+======================================================================
+
+  VM IDENTITY
+  Name                   myvm01
+  VM ID                  105
+  OS Type                l26
+  Status                 RUNNING
+
+  HARDWARE
+  BIOS                   OVMF (UEFI)
+  Machine                pc-q35-8.2
+  CPU                    2 core(s), 1 socket(s), type=x86-64-v2-AES
+  Memory                 9216 MB (9.0 GB)
+  NUMA                   Enabled
+
+  STORAGE  (2 disk(s) + EFI)
+  [ide0      ] local-lvm:vm-105-disk-2              32G
+  [ide1      ] local-lvm:vm-105-disk-1              32G <- BOOT
+  [efidisk0  ] local-lvm:vm-105-disk-0              4M (UEFI NVRAM)
+  Boot order : ide1 -> net0
+
+  NETWORKING  (1 NIC(s))
+  [net0]  AA:BB:CC:DD:EE:FF  model=virtio  bridge=vmbr0  VLAN 100
+
+  TARGET NETWORK MATCHING
+  Source: bridge=vmbr0, VLAN tag=100
+  [!] No auto-match. Set morpheus_network_id in Task 02.
+
+  ID     NAME                      VLAN     CIDR                 CLOUD
+  ────── ───────────────────────── ──────── ──────────────────── ────────────────────
+  1001   Management                ─        10.0.0.0/24          My VME Cloud
+  1002   vlan100                   100      10.0.100.0/24        My VME Cloud
+  1003   vlan200                   200      10.0.200.0/24        My VME Cloud
+
+  -> Set morpheus_network_id to 1002 in Task 02 inputs (VLAN 100 match).
+
+  USB PASSTHROUGH  (2 device(s))
+  [usb0]  10c4:ea60  Silicon Labs CP2102/CP2104 - USB-UART (Z-Wave / Zigbee)
+  [usb1]  0a5c:21e8  Broadcom BCM20702 - Bluetooth 4.0 USB adapter
+
+  [!] Plug USB devices into target VME host BEFORE starting migrated VM.
+
+  MIGRATION PLAN
+  Disks          : 2 disk(s) + EFI
+  Total virt size: ~64 GB (qcow2 will be smaller)
+  USB devices    : 2
+  PCI devices    : 0
+  MAC to preserve: AA:BB:CC:DD:EE:FF
+
+  WARNINGS  (3)
+  1. IDE disk bus - guest OS should boot after migration but verify
+  2. NUMA enabled - target VME host should match NUMA topology
+  3. Multiple disks (2) - all will be migrated
+
+  BACKUPS  Found: /var/lib/vz/dump/vzdump-qemu-105-2026_01_01-00_00_00.log
+
+======================================================================
+  Review above then run Task 02 - Pre-flight Check.
+======================================================================
+
+State saved to /var/morpheus/migration_state/105.json
+Discovery complete. Run Task 02 - Pre-flight Check to continue.
