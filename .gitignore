@@ -1,0 +1,12 @@
+# Downloaded tool — users run setup_vma.sh to get this
+vma-extractor.py
+
+# Migration state files (host-specific)
+*.env
+*.log
+*_config.json
+*_vars.sh
+
+# Temp decompression files
+*.vma
+pve_to_vme_*/
